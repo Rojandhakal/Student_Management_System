@@ -25,18 +25,26 @@
 
 </div>
 
+
 <!-- Motivational Quote -->
 <div class="panel panel-cream">
 
-    <h3>Motivational quote</h3>
+    <h3>Motivational Quote</h3>
 
-    <p>Your quote could not be loaded.</p>
+    <p id="quote-text">Loading motivational quote...</p>
 
-    <button type="button" class="primary-button">
+    <p id="quote-author" class="quote-author"></p>
+
+    <button type="button" id="new-quote-button" class="primary-button">
         New quote
     </button>
 
+    <p id="quote-error" class="quote-error"></p>
+
+
+
 </div>
+
 
 <!-- Statistics -->
 <div class="stats-grid">
@@ -124,5 +132,51 @@
     </a>
 
 </div>
+
+
+<script>
+    const quoteText = document.getElementById('quote-text');
+    const quoteAuthor = document.getElementById('quote-author');
+    const quoteError = document.getElementById('quote-error');
+    const quoteButton = document.getElementById('new-quote-button');
+
+    async function getQuote() {
+
+        quoteText.textContent = 'Loading motivational quote...';
+        quoteAuthor.textContent = '';
+        quoteError.textContent = '';
+        quoteButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                'https://dummyjson.com/quotes/random'
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to get quote');
+            }
+
+            const data = await response.json();
+
+            quoteText.textContent = '"' + data.quote + '"';
+            quoteAuthor.textContent = '— ' + data.author;
+
+        } catch (error) {
+
+            quoteText.textContent = 'Could not load a quote.';
+            quoteError.textContent = 'Please try again.';
+
+        } finally {
+            quoteButton.disabled = false;
+        }
+    }
+
+    // Load a quote when the dashboard opens
+    getQuote();
+
+    // Load another quote when the button is clicked
+    quoteButton.addEventListener('click', getQuote);
+</script>
+
 
 @endsection
