@@ -32,7 +32,7 @@
 
         <div class="form-content">
 
-            <h2>Welcome Back!</h2>
+            <h2>Welcome!</h2>
             <p class="subtitle">Please enter your details to log in.</p>
 
             <!-- Validation errors -->

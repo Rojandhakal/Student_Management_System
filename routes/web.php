@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\StudentDashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
@@ -38,7 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/student/dashboard', function () {
         abort_unless(auth()->user()->role === 'student', 403);
 
-        return view('student.dashboard');
+        return app(StudentDashboardController::class)->index();
     })->name('student.dashboard');
 
     // Admin dashboard
